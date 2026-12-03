@@ -2,12 +2,12 @@ apiVersion: maas.opendatahub.io/v1alpha1
 kind: MaaSSubscription
 metadata:
   annotations:
-    ai-grid/version: "2"
+    ai-grid/version: "0"
   name: local-subscription-smoke-test
   namespace: models-as-a-service
 spec:
   modelRefs:
-  - name: local-model-smoke-test
+  - name: local-subscription-model
     namespace: models-as-a-service
     unlimited: true
   organization:
@@ -28,7 +28,7 @@ metadata:
   namespace: models-as-a-service
 spec:
   modelRefs:
-  - name: local-model-smoke-test
+  - name: local-subscription-model
     namespace: models-as-a-service
   subjects:
     groups: []
