@@ -1,0 +1,46 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 4fe805fde165f23e2c5e4bf8b4b8d244544179c4b8a7e86a1a8668afcdc4c5d6
+    ai-grid/create-request-token-sha256: bb6a1a237e77078af009f8a003cc895e332d94fd050435a6d7f8a930a178dacc
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/description: Sample subscription for the board
+    openshift.io/display-name: acme-starter
+  name: acme-starter-e6zj0a
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  organization:
+    id: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa
+  owner:
+    groups:
+    - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/ai-grid-users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/description: Sample subscription for the board
+    openshift.io/display-name: acme-starter
+  labels:
+    ai-grid/subscription: acme-starter-e6zj0a
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: acme-starter-e6zj0a-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: smollm2-135m-instruct
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 42c3e46f-2477-44d7-a85b-d3b43f6b31fa/ai-grid-users
+    users: []
