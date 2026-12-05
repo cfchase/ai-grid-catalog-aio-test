@@ -1,6 +1,5 @@
 models:
 - granite-4-tiny
-- local-model-site-a
 - local-subscription-model
 - smollm2-135m-instruct
 - tc-02-cli-unplaced
