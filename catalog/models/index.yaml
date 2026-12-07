@@ -1,6 +1,5 @@
 models:
 - granite-4-tiny
-- local-model-site-b
 - local-model-smoke-test-x
 - local-subscription-model
 - smollm2-135m-instruct
