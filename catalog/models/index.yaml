@@ -3,6 +3,7 @@ models:
 - local-model-smoke-test-x
 - local-subscription-model
 - smollm2-135m-instruct
+- smollm2-135m-instruct-duzz
 - smollm2-135m-instruct-gmurthy
 - tc-02-cli-unplaced
 - tc-02-ui-unplaced
