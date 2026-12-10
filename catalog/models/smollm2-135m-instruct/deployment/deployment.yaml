@@ -3,7 +3,7 @@ kind: LLMInferenceService
 metadata:
   annotations:
     ai-grid/clusters: site-c
-    ai-grid/version: "2"
+    ai-grid/version: "3"
     openshift.io/display-name: SmolLM2-135M-Instruct
   labels:
     ai-grid/model: smollm2-135m-instruct
