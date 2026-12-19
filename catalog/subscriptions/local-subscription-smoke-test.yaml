@@ -1,0 +1,36 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/version: "0"
+  name: local-subscription-smoke-test
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: smollm2-135m-instruct-fuzz
+    namespace: models-as-a-service
+    unlimited: true
+  organization:
+    id: 403ed461-ba37-4964-9ce9-ad4126185aac
+  owner:
+    groups: []
+    users:
+    - tenant1_user
+  priority: 1
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  labels:
+    ai-grid/subscription: local-subscription-smoke-test
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: local-subscription-smoke-test-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: smollm2-135m-instruct-fuzz
+    namespace: models-as-a-service
+  subjects:
+    groups: []
+    users:
+    - tenant1_user
